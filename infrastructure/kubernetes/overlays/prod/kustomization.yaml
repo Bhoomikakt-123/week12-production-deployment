@@ -1,0 +1,5 @@
+resources:
+  - ../../base/namespaces/namespaces.yaml
+  - ../../base/services/product-service.yaml
+  - ../../base/configs/network-policy.yaml
+namePrefix: prod-

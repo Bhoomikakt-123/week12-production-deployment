@@ -1,0 +1,6 @@
+replicaCount: 2
+image:
+  repository: product-service
+  tag: latest
+service:
+  port: 8080

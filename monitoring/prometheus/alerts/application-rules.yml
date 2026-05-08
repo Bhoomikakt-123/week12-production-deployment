@@ -1,0 +1,13 @@
+groups:
+  - name: application-alerts
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "Service is down", description: "A monitored service is unreachable" }
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, rate(http_server_requests_seconds_bucket[5m])) > 1
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "High latency detected" }
